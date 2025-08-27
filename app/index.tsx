@@ -1,6 +1,12 @@
 import MyRichEditor from '@/components/my-rich-editor';
 import { useState } from 'react';
-import { Button, KeyboardAvoidingView, StyleSheet, Text, View } from 'react-native';
+import {
+  Button,
+  KeyboardAvoidingView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 export default function Index() {
   const [show, setShow] = useState(false);
@@ -14,17 +20,19 @@ export default function Index() {
         ></Button>
       </View>
       {show ? (
-        <KeyboardAvoidingView
-          behavior="padding"
-          style={styles.overlay}
-        >
+        <KeyboardAvoidingView behavior="padding" style={styles.overlay}>
           <View style={styles.drawer}>
             <View style={styles.header}>
               <Text>My Rich Editor</Text>
               <Button title="Close" onPress={() => setShow(false)}></Button>
             </View>
             <View style={styles.editor}>
-              <MyRichEditor />
+              <MyRichEditor
+                dom={{
+                  overScrollMode: "never",
+                  scrollEnabled: false,
+                }}
+              />
             </View>
           </View>
         </KeyboardAvoidingView>

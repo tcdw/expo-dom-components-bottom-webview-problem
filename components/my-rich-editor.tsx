@@ -2,7 +2,10 @@
 
 import './my-rich-editor.css';
 
-export default function MyRichEditor() {
+// eslint-disable-next-line no-empty-pattern
+export default function MyRichEditor({}: {
+  dom?: import('expo/dom').DOMProps;
+}) {
   return (
     <div className="editor">
       <p>Pretending this is a toolbar</p>
